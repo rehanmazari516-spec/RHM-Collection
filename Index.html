@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RHM COLLECTION | Premium Shoes & Accessories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: #f7f7f7; color: #111; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top bar */
+    header { background: #ffffff; border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+    .logo { font-size: 1.4rem; letter-spacing: 0.25rem; font-weight: 600; }
+    .logo span { font-weight: 300; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; text-transform: uppercase; }
+    .nav-links a { position: relative; padding-bottom: 4px; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: #c49b3f;
+      transition: width 0.2s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; gap: 16px; font-size: 0.9rem; }
+    .btn-outline {
+      border: 1px solid #ccc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    .btn-outline:hover { border-color: #111; }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px; margin: 30px auto; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.6rem; letter-spacing: 0.15rem; text-transform: uppercase;
+    }
+    .hero-text p { margin-top: 14px; font-size: 0.98rem; max-width: 420px; line-height: 1.6; color: #555; }
+    .hero-badges { margin-top: 18px; display: flex; gap: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #777; }
+
+    .hero-actions { margin-top: 26px; display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      background: #111; color: #fff;
+      padding: 10px 26px; border-radius: 999px;
+      border: none; cursor: pointer;
+      text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.12em;
+    }
+    .btn-primary:hover { background: #222; }
+    .link-ghost { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: #444; }
+
+    .hero-image {
+      width: 100%; min-height: 320px;
+      background: url("https://via.placeholder.com/700x500?text=RHM+COLLECTION") center/cover no-repeat;
+      border-radius: 18px;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.12);
+      position: relative; overflow: hidden;
+    }
+    .hero-tag {
+      position: absolute; left: 20px; top: 20px;
+      background: rgba(255, 255, 255, 0.9); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Section wrapper */
+    section { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: #777;
+    }
+    .section-heading { font-size: 1.4rem; margin-top: 6px; }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 22px;
+    }
+    .product-card {
+      background: #fff; border-radius: 16px; padding: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .product-image {
+      width: 100%; aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      background: #ddd url("https://via.placeholder.com/400x300?text=Product") center/cover no-repeat;
+    }
+    .product-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: #999; }
+    .product-name { font-size: 0.95rem; margin-top: 2px; }
+    .product-price { margin-top: 6px; font-weight: 600; }
+    .product-actions {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem;
+    }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; background: #f1f1f1;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    .pill.new { background: #111; color: #fff; }
+    .pill.sale { background: #c49b3f; color: #fff; }
+
+    /* About + banner */
+    .about-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center;
+    }
+    .about-grid p { color: #555; line-height: 1.7; font-size: 0.96rem; }
+    .about-card {
+      background: #111; color: #fff; border-radius: 18px; padding: 26px; position: relative; overflow: hidden;
+    }
+    .about-card h3 { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: #c49b3f; }
+    .about-card h2 { margin-top: 10px; font-size: 1.5rem; max-width: 260px; }
+    .about-card p { margin-top: 10px; color: #ddd; font-size: 0.9rem; max-width: 320px; }
+    .about-card-tag {
+      position: absolute; right: -30px; bottom: -30px;
+      width: 180px; height: 180px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Contact / footer */
+    .contact-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 30px;
+    }
+    form { display: grid; gap: 12px; }
+    label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.14em; color: #777; }
+    input, textarea {
+      width: 100%; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid #ddd;
+      font-size: 0.9rem; background: #fafafa;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: #111; background: #fff; }
+
+    footer {
+      margin-top: 40px; padding: 20px;
+      border-top: 1px solid #e1e1e1; font-size: 0.8rem; color: #777;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; } /* simple: hide links on very small screens */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <div class="logo">RHM <span>COLLECTION</span></div>
+      <nav class="nav-links">
+        <a href="#new">New In</a>
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn-outline">Sign In</a>
+        <a href="#" class="btn-outline">Bag (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>RHM COLLECTION</h1>
+        <p>Premium shoes, bags and accessories crafted for those who move with confidence, every single day.</p>
+        <div class="hero-badges">
+          <span>New season drop</span>
+          <span>Free delivery over Rs 3,500</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary">Shop New Arrivals</button>
+          <a href="#men" class="link-ghost">Explore Men &rarr;</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-tag">Winter 2025 Edit</div>
+      </div>
+    </section>
+
+    <!-- New In -->
+    <section id="new">
+      <div class="section-header">
+        <div>
+          <div class="section-title">New in</div>
+          <div class="section-heading">Just arrived at RHM COLLECTION</div>
+        </div>
+        <a href="#shop" class="link-ghost">View all</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image"></div>
+          <div class="product-meta">Men • Loafers</div>
+          <div class="product-name">Midnight Penny Loafer</div>
+          <div class="product-price">Rs 6,950</div>
+          <div class="product-actions">
+            <span class="pill new">New</span>
+            <a href="#" class="link-ghost">Quick view</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image"></div>
+          <div class="product-meta">Women • Heels</div>
+          <div class="product-name">Ivory Block Heel Sandal</div>
+          <div class="product-price">Rs 5,450</div>
+          <div class="product-actions">
+            <span class="pill sale">-20%</span>
+            <a href="#" class="link-ghost">Quick view</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image"></div>
+          <div class="product-meta">Accessories</div>
+          <div class="product-name">Signature Leather Tote</div>
+          <div class="product-price">Rs 7,900</div>
+          <div class="product-actions">
+            <span class="pill">Online only</span>
+            <a href="#" class="link-ghost">Quick view</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image"></div>
+          <div class="product-meta">Men • Sneakers</div>
+          <div class="product-name">Urban Court Sneaker</div>
+          <div class="product-price">Rs 5,250</div>
+          <div class="product-actions">
+            <span class="pill new">New</span>
+            <a href="#" class="link-ghost">Quick view</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="about-grid">
+        <div>
+          <div class="section-title">About</div>
+          <h2 class="section-heading">RHM COLLECTION</h2>
+          <p>
+            RHM COLLECTION is created for men and women who want everyday luxury with effortless style.
+            From tailored dress shoes to versatile bags, every piece is designed to move with you—
+            from desk to dinner and everything in between.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>Premium details</h3>
+          <h2>Crafted to complete your look, not compete with it.</h2>
+          <p>
+            Thoughtful silhouettes, rich textures and comfort‑driven construction come together
+            in every pair and every piece.
+          </p>
+          <div class="about-card-tag"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Support</div>
+          <div class="section-heading">Contact RHM COLLECTION</div>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <form>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send message</button>
+        </form>
+        <div>
+          <p style="font-size:0.9rem; color:#555;">
+            For order questions, sizing help or store information, reach out any time.
+          </p>
+          <p style="margin-top:10px; font-size:0.9rem; color:#555;">
+            Email: support@rhmcollection.com<br />
+            WhatsApp: +92 300 0000000<br />
+            Hours: Mon–Sat, 11am–8pm (PKT)
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2025 RHM COLLECTION. All rights reserved.</span>
+      <span>Privacy • Terms • Returns</span>
+    </div>
+  </footer>
+
+</body>
+</html>
